@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <title>הרשמה</title>
+  <link rel="stylesheet" href="../css/loginAndSignUp.css" />
+</head>
+<body>
+  <h2>📝 הרשמה</h2>
+  <form id="signup-form">
+    <input type="text" id="signup-name" placeholder="שם מלא" required />
+    <input type="text" id="signup-id" placeholder="תעודת זהות" pattern="\d{9}" title="9 ספרות" required />
+    <input type="number" id="signup-age" placeholder="גיל" min="1" max="120" required />
+    <input type="email" id="signup-email" placeholder="אימייל (אופציונלי)" />
+    <input type="file" id="signup-profile-pic" accept="image/*" />
+    <input type="password" id="signup-password" placeholder="סיסמה" required />
+    <input type="password" id="signup-password-confirm" placeholder="אישור סיסמה" required />
+    <button type="submit">הרשם</button>
+  </form>
+<div id="signup-error" style="color: red; font-weight: 600; margin-top: 0.5rem; display: none;"></div>
+
+  <script type="module" src="../main.ts"></script>
+</body>
+</html>
