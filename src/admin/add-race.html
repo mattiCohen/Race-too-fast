@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>הוספת מרוץ חדש</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="admin-container">
+    <h1>➕ הוספת מרוץ חדש</h1>
+
+    <form id="race-form">
+      <label>שם המרוץ: <input type="text" id="name" required /></label>
+      <label>תיאור: <textarea id="description" required></textarea></label>
+      <label>
+        שם קובץ תמונה:
+        <input type="text" id="image" placeholder="למשל: race1.jpg" required />
+        <small>התמונה תלקח מתיקיית <code>public/assets/images/</code></small>
+      </label>
+      <label>משך זמן (שניות): <input type="number" id="duration" required /></label>
+      <label>הוראות פעילות: <textarea id="instructions" required></textarea></label>
+      <label>רמת קושי:
+        <select id="difficulty" required>
+          <option value="קל">קל</option>
+          <option value="בינוני">בינוני</option>
+          <option value="קשה">קשה</option>
+          <option value="קשה מאוד">קשה מאוד</option>
+        </select>
+      </label>
+      <label>
+        שם קובץ סרטון (אופציונלי):
+        <input type="text" id="video" placeholder="למשל: race1.mp4" />
+        <small>הסרטון יטען מ־<code>public/assets/videos/</code></small>
+      </label>
+
+      <button type="submit">💾 שמור מרוץ</button>
+    </form>
+
+    <p id="message" style="color: green;"></p>
+  </main>
+
+  <script src="/src/nav.js"></script>
+  <script type="module" src="../scripts/addRace.ts"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+.contact-container {
+    width: 60%;
+    margin: auto;
+  padding: 3rem 2rem;
+  background: #f5faff;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(100, 150, 220, 0.2);
+  text-align: right;
+}
+
+.contact-container h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+form label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #444;
+}
+
+input, textarea, button {
+  width: 95%;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  border: 2px solid #a8c4ff;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: #6495ed;
+  outline: none;
+  box-shadow: 0 0 6px #6495ed80;
+}
+
+button {
+  margin-top: 1.5rem;
+  background-color: #6495ed;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background-color: #4a7ed8;
+}

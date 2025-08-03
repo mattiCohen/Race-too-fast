@@ -1,0 +1,59 @@
+<!-- contact.html -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>צור קשר</title>
+  <link rel="stylesheet" href="../css/contact.css">
+  <link rel="stylesheet" href="../css/nav.css">
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="contact-container">
+    <h1>צור קשר</h1>
+    <form id="contact-form">
+      <label for="name">שם מלא</label>
+      <input type="text" id="name" required>
+
+      <label for="email">אימייל</label>
+      <input type="email" id="email">
+
+      <label for="message">הודעה</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">שלח</button>
+    </form>
+    <p id="msg-status"></p>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof loadNav === "function") loadNav();
+
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("msg-status");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        const savedMessages = JSON.parse(localStorage.getItem("messages") || "[]");
+
+        savedMessages.push({ name, email, message, time: new Date().toISOString() });
+
+        localStorage.setItem("messages", JSON.stringify(savedMessages));
+
+        form.reset();
+        status.textContent = "ההודעה נשלחה ונשמרה!";
+      });
+    });
+
+    function loadNav() {
+      // פונקציית טעינת ניווט - תוודא שיש קובץ nav.js או תכתוב את זה כאן
+    }
+  </script>
+</body>
+</html>

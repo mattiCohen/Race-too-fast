@@ -4,16 +4,12 @@
   <meta charset="UTF-8" />
   <title>מרוץ יותר מידי מהיר</title>
   <link rel="stylesheet" href="./src/css/index.css" />
+  <link rel="stylesheet" href="./src/css/nav.css" />
 </head>
 <body>
-  <div id="nav-placeholder"></div>
+<div id="nav-container"></div>
 
 <div class="header">
-  <div class="auth-buttons">
-    <a href="./src/pages/login.html">🔐 התחברות</a>
-    <a href="./src/pages/signUp.html">📝 הרשמה</a>
-  </div>
-
   <div class="header-text">
     <h1>🏁 מרוץ יותר מידי מהיר</h1>
     <h2>ברוכים הבאים לתכנית המרוצים</h2>
@@ -26,16 +22,10 @@
   <div class="center-image">
     <img src="public/assets/images/Flux_Dev_A_vibrant_car_race_featuring_whimsical_puppet_drivers_0.jpg" alt="מרוץ יותר מידי מהיר" />
   </div>
-  <script>
-  const iframe = document.createElement('iframe');
-  iframe.src = '/nav.html';
-  iframe.style.border = 'none';
-  iframe.style.width = '100%';
-  iframe.style.height = '60px'; // תוכל להתאים לפי צורך
-  iframe.onload = () => {
-    console.log('nav loaded');
-  };
-  document.getElementById('nav-placeholder').appendChild(iframe);
+ <script src="/src/nav.js"></script>
+<script>
+  loadNav();
 </script>
+
 </body>
 </html>

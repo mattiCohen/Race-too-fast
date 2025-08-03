@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>הודעות משתמשים</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/nav.css">
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="admin-container">
+    <h1>הודעות שהתקבלו</h1>
+    <ul id="messages-list"></ul>
+  </main>
+
+  <script src="../nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof loadNav === "function") loadNav();
+
+      const list = document.getElementById("messages-list");
+      const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+
+      if (!messages.length) {
+        list.innerHTML = "<li>אין הודעות כרגע.</li>";
+        return;
+      }
+
+      messages.forEach((msg, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <strong>${msg.name}</strong> (${msg.email || "ללא אימייל"})<br>
+          <em>${new Date(msg.time).toLocaleString()}</em><br>
+          ${msg.message}<br>
+          <button onclick="deleteMessage(${index})">🗑️ מחק</button>
+        `;
+        list.appendChild(li);
+      });
+    });
+
+    function deleteMessage(index) {
+      const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+      messages.splice(index, 1);
+      localStorage.setItem("messages", JSON.stringify(messages));
+      location.reload();
+    }
+
+    // הפוך את הפונקציה ל־global אם יש בעיה ב־onclick
+    window.deleteMessage = deleteMessage;
+  </script>
+</body>
+</html>

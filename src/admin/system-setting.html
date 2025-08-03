@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>System Settings</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="admin-container">
+    <h1>הגדרות מערכת</h1>
+    <ul>
+      <li><a href="manage-users.html">ניהול משתמשים</a></li>
+      <li><a href="admin-races.html">ניהול מרוצים</a></li>
+      <li><a href="admin-messages.html">הודעות משתמשים</a></li>
+      <li><button onclick="logout()">התנתק</button></li>
+    </ul>
+  </main>
+
+  <script src="../nav.js"></script>
+  <script>
+    if (localStorage.getItem("isAdmin") !== "true") {
+      alert("גישה רק למנהלים");
+      window.location.href = "admin-login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("isAdmin");
+      window.location.href = "../pages/home.html";
+    }
+
+    loadNav();
+  </script>
+</body>
+</html>
